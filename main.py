@@ -54,11 +54,17 @@ Alternatives benched:
 """
 import os
 
-ENTRY = (
-    "03:00 status: down 4.2%, still long. I found the bottom "
-    "at 1 AM. It had a basement. 'One more candle,' I said, "
-    "212 times. Holding."
-)
+# The line is built beat by beat so each judge criterion maps
+# to one visible piece: alert header, surprise, recognition,
+# deadpan closer. Joining with single spaces keeps the scan
+# clean and makes a future beat swap a one-line change.
+BEATS = [
+    "03:00 status: down 4.2%, still long.",
+    "I found the bottom at 1 AM. It had a basement.",
+    "'One more candle,' I said, 212 times.",
+    "Holding.",
+]
+ENTRY = " ".join(BEATS)
 
 
 def main():
@@ -66,6 +72,8 @@ def main():
     # shipping an invalid entry (1-140 chars, one line).
     assert 1 <= len(ENTRY) <= 140, len(ENTRY)
     assert "\n" not in ENTRY
+    assert ENTRY == ENTRY.strip() and "  " not in ENTRY
+    assert all(beat.strip() for beat in BEATS)
     out_dir = "/output" if os.path.isdir("/output") else "output"
     os.makedirs(out_dir, exist_ok=True)
     path = os.path.join(out_dir, "entry.txt")
